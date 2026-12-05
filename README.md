@@ -1,85 +1,60 @@
 # CampusAssist
 
-site link : https://campusassist-9c37c.web.app/leaderboard
+**Campus errands, handled by the campus.** Students post a request, a fellow student picks it up, and helpers earn credits and ratings for every job done. Version 1 ships the **Parcel Pickup** module on an architecture built to add more services without touching the core.
 
-Campus service-request platform. Version 1 implements the **Parcel Pickup**
-module on a modular architecture designed so future modules (Food Pickup,
-Library Help, Lost & Found, Document Collection, Medicine Pickup) can be
-added without refactoring core infrastructure.
+**Live demo:** https://campusassist-9c37c.web.app/
 
-## Status
+## Features
 
-**Phase 1 complete:** project scaffolding, Tailwind, ESLint/Prettier, and
-Firebase SDK wiring. No authentication or feature UI yet — see
-`docs/architecture/roadmap.md` for the full phase plan.
+- **Parcel pickup requests:** create, edit and track a request through its status flow (open → accepted → completed).
+- **Open request board:** see what other students need and accept a request in one tap.
+- **Per-request chat:** real-time messaging between requester and helper, backed by Firestore listeners.
+- **Credits, ratings and leaderboard:** helpers earn credits and a rating for each completed request, and both roll up into a campus leaderboard.
+- **Request history** and **live notifications** with a notification bell.
+- **Polished, responsive UI:** glassmorphism design, dark and light themes, desktop sidebar and mobile tab bar.
+- **Secure by design:** Firebase Auth with protected routes, plus Firestore and Storage security rules in the repo.
 
-## Stack
+## Architecture
 
-- React 18 + TypeScript + Vite
-- Tailwind CSS (dark-mode-first design system)
-- Firebase (Auth, Firestore, Storage, Functions, Hosting)
-- ESLint + Prettier
-
-## Project structure
+The app is split into a reusable **core** (auth, layout, routing, notifications, ratings, user profiles, shared components) and self-contained **modules**. Adding a new service such as food pickup or lost & found means adding a module, not refactoring the core.
 
 ```
-campusassist/
-├── apps/web/          # React frontend
-├── functions/         # Firebase Cloud Functions
-├── firestore.rules
-├── storage.rules
-├── firestore.indexes.json
-├── firebase.json
-└── docs/
+apps/web/src/
+├── core/                    # auth, router, layout, theme, notifications, ratings, users, components
+└── modules/
+    ├── auth/                # login and registration
+    ├── dashboard/           # home dashboard
+    ├── parcelAssistance/    # v1 service: requests, status flow, chat
+    └── community/           # leaderboard, history, ratings
+backend/                     # Express + Firebase Admin: visitor analytics API
+firestore.rules · storage.rules · firestore.indexes.json
 ```
 
-## Getting started
+## Tech stack
 
-### 1. Install dependencies
+| Layer | Used |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, React Router, Lucide icons |
+| Backend | Firebase (Auth, Firestore, Storage, Hosting), Express + Firebase Admin analytics API |
+| Quality | ESLint, Prettier, strict TypeScript |
+
+## Run it locally
 
 ```bash
 cd apps/web
 npm install
+cp .env.example .env.local   # fill in your Firebase project's web config
+npm run dev                  # http://localhost:5173
 ```
 
-### 2. Configure environment variables
+Optional analytics API:
 
 ```bash
-cp .env.example .env.local
-# then fill in your Firebase project's config values
+cd backend
+npm install
+npm start
 ```
 
-A `.env.local` with placeholder demo values is already present so the app
-boots locally without a real Firebase project attached — replace it with
-real values once you provision a Firebase project (Phase 1 task, done via
-Firebase Console, not by this repo).
+## Roadmap
 
-### 3. Run the dev server
-
-```bash
-npm run dev
-```
-
-Visit `http://localhost:5173`. You should see a "Firebase SDK initialized"
-confirmation on screen.
-
-### 4. Lint & format
-
-```bash
-npm run lint
-npm run format
-```
-
-## Firebase CLI (optional, for emulators/deploy)
-
-```bash
-npm install -g firebase-tools
-firebase login
-firebase use dev
-firebase emulators:start
-```
-
-## Documentation
-
-Full requirements, architecture, database design, UI/UX spec, and the
-phase-by-phase implementation roadmap live in `docs/architecture/`.
+Food pickup, library help, lost & found, document collection and medicine pickup, each as a new module on the same core.
