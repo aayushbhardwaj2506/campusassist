@@ -36,8 +36,6 @@ export function ParcelRequestForm({ initialValues, submitLabel, onSubmit }: Parc
     courier: courier.trim(),
   };
 
-  console.log("Submitting:", data);
-
   await onSubmit(data);
     } catch (error) {
       setFormError(

@@ -55,6 +55,16 @@ npm install
 npm start
 ```
 
+The API needs a Firebase service account: either set `FIREBASE_SERVICE_ACCOUNT` to the key's JSON, or save the key as `backend/serviceAccountKey.json` (gitignored). Never commit it.
+
+Checks (from the repo root):
+
+```bash
+npm ci
+npm run lint
+npm run build
+```
+
 ## Roadmap
 
 Food pickup, library help, lost & found, document collection and medicine pickup, each as a new module on the same core.
