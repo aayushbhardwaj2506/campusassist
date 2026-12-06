@@ -55,7 +55,6 @@ function connectToEmulatorsIfNeeded(): void {
     // eslint-disable-next-line no-console
     console.info('[firebaseClient] Connected to local Firebase Emulator Suite.');
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.warn(
       '[firebaseClient] Emulator connection skipped (already connected or emulators not running):',
       error,

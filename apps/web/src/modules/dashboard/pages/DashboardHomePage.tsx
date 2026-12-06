@@ -63,8 +63,6 @@ useEffect(() => {
       );
 
       const data = await response.json();
-      console.log(data);
-
       setWeather(data.current_weather);
     } catch (error) {
       console.error("Weather fetch failed:", error);
@@ -84,7 +82,6 @@ useEffect(() => {
   const unsubscribeHelping = subscribeToHelpingRequests(
     user.uid,
     (requests) => {
-      console.log("Helping requests:", requests);
       setHelpingParcels(requests);
     },
     (error) => {

@@ -10,6 +10,14 @@ import {
 
 import { db } from "@core/firebase";
 
+export interface ChatMessage {
+  id: string;
+  requestId?: string;
+  senderId?: string;
+  senderName?: string;
+  message?: string;
+}
+
 export async function sendMessage(
   requestId: string,
   senderId: string,
@@ -27,7 +35,7 @@ export async function sendMessage(
 
 export function subscribeToMessages(
   requestId: string,
-  callback: (messages: any[]) => void
+  callback: (messages: ChatMessage[]) => void
 ) {
   const q = query(
     collection(db, "parcelChats"),
@@ -38,14 +46,10 @@ export function subscribeToMessages(
   return onSnapshot(
     q,
     (snapshot) => {
-      console.log("Snapshot docs:", snapshot.docs.length);
-
-      const msgs = snapshot.docs.map((doc) => ({
+      const msgs: ChatMessage[] = snapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
       }));
-
-      console.log(msgs);
 
       callback(msgs);
     },

@@ -3,48 +3,36 @@ import { useParams } from "react-router-dom";
 
 import { useAuth } from "@core/auth";
 import {
+  type ChatMessage,
   sendMessage,
   subscribeToMessages,
 } from "./modules/parcelAssistance/services/chatService";
 
 export default function ParcelChatPage() {
   const { requestId } = useParams();
-  console.log("Current requestId:", requestId);
   const { user } = useAuth();
 
-  const [messages, setMessages] = useState<any[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [text, setText] = useState("");
 
   useEffect(() => {
     if (!requestId) return;
 
     return subscribeToMessages(requestId, (msgs) => {
-      console.log("Received messages:", msgs);
       setMessages(msgs);
     });
   }, [requestId]);
 
 async function handleSend() {
-  console.log("Send clicked");
-
-  console.log({
-    user,
-    requestId,
-    text,
-  });
-
   if (!user) {
-    console.log("No user");
     return;
   }
 
   if (!requestId) {
-    console.log("No requestId");
     return;
   }
 
   if (!text.trim()) {
-    console.log("Empty message");
     return;
   }
 
@@ -56,7 +44,6 @@ async function handleSend() {
       text
     );
 
-    console.log("Message sent successfully");
     setText("");
 } catch (err) {
   console.error("Send failed:", err);
